@@ -7,6 +7,9 @@ import { routeTree } from './routeTree.gen'
 
 import './styles.css'
 import reportWebVitals from './reportWebVitals.ts'
+import { ThemeProvider } from './context/theme-provider.tsx'
+import { FontProvider } from './context/font-provider.tsx'
+import { DirectionProvider } from './context/direction-provider.tsx'
 
 // Create a new router instance
 const router = createRouter({
@@ -31,7 +34,13 @@ if (rootElement && !rootElement.innerHTML) {
   const root = ReactDOM.createRoot(rootElement)
   root.render(
     <StrictMode>
-      <RouterProvider router={router} />
+      <ThemeProvider>
+        <FontProvider>
+          <DirectionProvider>
+            <RouterProvider router={router} />
+          </DirectionProvider>
+        </FontProvider>
+      </ThemeProvider>
     </StrictMode>,
   )
 }

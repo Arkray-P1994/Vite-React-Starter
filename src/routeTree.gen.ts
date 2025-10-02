@@ -10,11 +10,20 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as LogisticsIndexRouteImport } from './routes/logistics/index'
 import { Route as DemoTableRouteImport } from './routes/demo.table'
+import { Route as LogisticsPurchasingRouteRouteImport } from './routes/logistics/purchasing/route'
+import { Route as LogisticsPurchasingIndexRouteImport } from './routes/logistics/purchasing/index'
+import { Route as LogisticsPurchasingDashboardIndexRouteImport } from './routes/logistics/purchasing/dashboard/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LogisticsIndexRoute = LogisticsIndexRouteImport.update({
+  id: '/logistics/',
+  path: '/logistics/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DemoTableRoute = DemoTableRouteImport.update({
@@ -22,31 +31,80 @@ const DemoTableRoute = DemoTableRouteImport.update({
   path: '/demo/table',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LogisticsPurchasingRouteRoute =
+  LogisticsPurchasingRouteRouteImport.update({
+    id: '/logistics/purchasing',
+    path: '/logistics/purchasing',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const LogisticsPurchasingIndexRoute =
+  LogisticsPurchasingIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => LogisticsPurchasingRouteRoute,
+  } as any)
+const LogisticsPurchasingDashboardIndexRoute =
+  LogisticsPurchasingDashboardIndexRouteImport.update({
+    id: '/dashboard/',
+    path: '/dashboard/',
+    getParentRoute: () => LogisticsPurchasingRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/logistics/purchasing': typeof LogisticsPurchasingRouteRouteWithChildren
   '/demo/table': typeof DemoTableRoute
+  '/logistics': typeof LogisticsIndexRoute
+  '/logistics/purchasing/': typeof LogisticsPurchasingIndexRoute
+  '/logistics/purchasing/dashboard': typeof LogisticsPurchasingDashboardIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/demo/table': typeof DemoTableRoute
+  '/logistics': typeof LogisticsIndexRoute
+  '/logistics/purchasing': typeof LogisticsPurchasingIndexRoute
+  '/logistics/purchasing/dashboard': typeof LogisticsPurchasingDashboardIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/logistics/purchasing': typeof LogisticsPurchasingRouteRouteWithChildren
   '/demo/table': typeof DemoTableRoute
+  '/logistics/': typeof LogisticsIndexRoute
+  '/logistics/purchasing/': typeof LogisticsPurchasingIndexRoute
+  '/logistics/purchasing/dashboard/': typeof LogisticsPurchasingDashboardIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/demo/table'
+  fullPaths:
+    | '/'
+    | '/logistics/purchasing'
+    | '/demo/table'
+    | '/logistics'
+    | '/logistics/purchasing/'
+    | '/logistics/purchasing/dashboard'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/demo/table'
-  id: '__root__' | '/' | '/demo/table'
+  to:
+    | '/'
+    | '/demo/table'
+    | '/logistics'
+    | '/logistics/purchasing'
+    | '/logistics/purchasing/dashboard'
+  id:
+    | '__root__'
+    | '/'
+    | '/logistics/purchasing'
+    | '/demo/table'
+    | '/logistics/'
+    | '/logistics/purchasing/'
+    | '/logistics/purchasing/dashboard/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  LogisticsPurchasingRouteRoute: typeof LogisticsPurchasingRouteRouteWithChildren
   DemoTableRoute: typeof DemoTableRoute
+  LogisticsIndexRoute: typeof LogisticsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -58,6 +116,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/logistics/': {
+      id: '/logistics/'
+      path: '/logistics'
+      fullPath: '/logistics'
+      preLoaderRoute: typeof LogisticsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/demo/table': {
       id: '/demo/table'
       path: '/demo/table'
@@ -65,12 +130,52 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DemoTableRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/logistics/purchasing': {
+      id: '/logistics/purchasing'
+      path: '/logistics/purchasing'
+      fullPath: '/logistics/purchasing'
+      preLoaderRoute: typeof LogisticsPurchasingRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/logistics/purchasing/': {
+      id: '/logistics/purchasing/'
+      path: '/'
+      fullPath: '/logistics/purchasing/'
+      preLoaderRoute: typeof LogisticsPurchasingIndexRouteImport
+      parentRoute: typeof LogisticsPurchasingRouteRoute
+    }
+    '/logistics/purchasing/dashboard/': {
+      id: '/logistics/purchasing/dashboard/'
+      path: '/dashboard'
+      fullPath: '/logistics/purchasing/dashboard'
+      preLoaderRoute: typeof LogisticsPurchasingDashboardIndexRouteImport
+      parentRoute: typeof LogisticsPurchasingRouteRoute
+    }
   }
 }
 
+interface LogisticsPurchasingRouteRouteChildren {
+  LogisticsPurchasingIndexRoute: typeof LogisticsPurchasingIndexRoute
+  LogisticsPurchasingDashboardIndexRoute: typeof LogisticsPurchasingDashboardIndexRoute
+}
+
+const LogisticsPurchasingRouteRouteChildren: LogisticsPurchasingRouteRouteChildren =
+  {
+    LogisticsPurchasingIndexRoute: LogisticsPurchasingIndexRoute,
+    LogisticsPurchasingDashboardIndexRoute:
+      LogisticsPurchasingDashboardIndexRoute,
+  }
+
+const LogisticsPurchasingRouteRouteWithChildren =
+  LogisticsPurchasingRouteRoute._addFileChildren(
+    LogisticsPurchasingRouteRouteChildren,
+  )
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  LogisticsPurchasingRouteRoute: LogisticsPurchasingRouteRouteWithChildren,
   DemoTableRoute: DemoTableRoute,
+  LogisticsIndexRoute: LogisticsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
