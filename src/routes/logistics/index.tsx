@@ -1,4 +1,3 @@
-import { AuthenticatedLayout } from '@/components/layout/authenticated-layout'
 import HomePage from '@/features/home'
 import { createFileRoute } from '@tanstack/react-router'
 
