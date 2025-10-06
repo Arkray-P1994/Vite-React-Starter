@@ -1,27 +1,8 @@
 import {
-  Construction,
-  LayoutDashboard,
-  Monitor,
-  Bug,
-  ListTodo,
-  FileX,
-  HelpCircle,
-  Lock,
-  Bell,
-  Package,
-  Palette,
-  ServerOff,
-  Settings,
-  Wrench,
-  UserCog,
-  UserX,
-  Users,
-  MessagesSquare,
-  ShieldCheck,
   AudioWaveform,
+  BaggageClaim,
   Command,
   GalleryVerticalEnd,
-  BaggageClaim,
 } from 'lucide-react'
 import { type SidebarData } from '../types'
 
