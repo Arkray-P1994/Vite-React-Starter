@@ -14,6 +14,7 @@ import { Route as LogisticsIndexRouteImport } from './routes/logistics/index'
 import { Route as DemoTableRouteImport } from './routes/demo.table'
 import { Route as LogisticsPurchasingRouteRouteImport } from './routes/logistics/purchasing/route'
 import { Route as LogisticsPurchasingIndexRouteImport } from './routes/logistics/purchasing/index'
+import { Route as LogisticsPurchasingLedgerIndexRouteImport } from './routes/logistics/purchasing/ledger/index'
 import { Route as LogisticsPurchasingDashboardIndexRouteImport } from './routes/logistics/purchasing/dashboard/index'
 
 const IndexRoute = IndexRouteImport.update({
@@ -43,6 +44,12 @@ const LogisticsPurchasingIndexRoute =
     path: '/',
     getParentRoute: () => LogisticsPurchasingRouteRoute,
   } as any)
+const LogisticsPurchasingLedgerIndexRoute =
+  LogisticsPurchasingLedgerIndexRouteImport.update({
+    id: '/ledger/',
+    path: '/ledger/',
+    getParentRoute: () => LogisticsPurchasingRouteRoute,
+  } as any)
 const LogisticsPurchasingDashboardIndexRoute =
   LogisticsPurchasingDashboardIndexRouteImport.update({
     id: '/dashboard/',
@@ -57,6 +64,7 @@ export interface FileRoutesByFullPath {
   '/logistics': typeof LogisticsIndexRoute
   '/logistics/purchasing/': typeof LogisticsPurchasingIndexRoute
   '/logistics/purchasing/dashboard': typeof LogisticsPurchasingDashboardIndexRoute
+  '/logistics/purchasing/ledger': typeof LogisticsPurchasingLedgerIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -64,6 +72,7 @@ export interface FileRoutesByTo {
   '/logistics': typeof LogisticsIndexRoute
   '/logistics/purchasing': typeof LogisticsPurchasingIndexRoute
   '/logistics/purchasing/dashboard': typeof LogisticsPurchasingDashboardIndexRoute
+  '/logistics/purchasing/ledger': typeof LogisticsPurchasingLedgerIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -73,6 +82,7 @@ export interface FileRoutesById {
   '/logistics/': typeof LogisticsIndexRoute
   '/logistics/purchasing/': typeof LogisticsPurchasingIndexRoute
   '/logistics/purchasing/dashboard/': typeof LogisticsPurchasingDashboardIndexRoute
+  '/logistics/purchasing/ledger/': typeof LogisticsPurchasingLedgerIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -83,6 +93,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics/purchasing/'
     | '/logistics/purchasing/dashboard'
+    | '/logistics/purchasing/ledger'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -90,6 +101,7 @@ export interface FileRouteTypes {
     | '/logistics'
     | '/logistics/purchasing'
     | '/logistics/purchasing/dashboard'
+    | '/logistics/purchasing/ledger'
   id:
     | '__root__'
     | '/'
@@ -98,6 +110,7 @@ export interface FileRouteTypes {
     | '/logistics/'
     | '/logistics/purchasing/'
     | '/logistics/purchasing/dashboard/'
+    | '/logistics/purchasing/ledger/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -144,6 +157,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LogisticsPurchasingIndexRouteImport
       parentRoute: typeof LogisticsPurchasingRouteRoute
     }
+    '/logistics/purchasing/ledger/': {
+      id: '/logistics/purchasing/ledger/'
+      path: '/ledger'
+      fullPath: '/logistics/purchasing/ledger'
+      preLoaderRoute: typeof LogisticsPurchasingLedgerIndexRouteImport
+      parentRoute: typeof LogisticsPurchasingRouteRoute
+    }
     '/logistics/purchasing/dashboard/': {
       id: '/logistics/purchasing/dashboard/'
       path: '/dashboard'
@@ -157,6 +177,7 @@ declare module '@tanstack/react-router' {
 interface LogisticsPurchasingRouteRouteChildren {
   LogisticsPurchasingIndexRoute: typeof LogisticsPurchasingIndexRoute
   LogisticsPurchasingDashboardIndexRoute: typeof LogisticsPurchasingDashboardIndexRoute
+  LogisticsPurchasingLedgerIndexRoute: typeof LogisticsPurchasingLedgerIndexRoute
 }
 
 const LogisticsPurchasingRouteRouteChildren: LogisticsPurchasingRouteRouteChildren =
@@ -164,6 +185,7 @@ const LogisticsPurchasingRouteRouteChildren: LogisticsPurchasingRouteRouteChildr
     LogisticsPurchasingIndexRoute: LogisticsPurchasingIndexRoute,
     LogisticsPurchasingDashboardIndexRoute:
       LogisticsPurchasingDashboardIndexRoute,
+    LogisticsPurchasingLedgerIndexRoute: LogisticsPurchasingLedgerIndexRoute,
   }
 
 const LogisticsPurchasingRouteRouteWithChildren =
