@@ -61,12 +61,12 @@ type UseTableUrlStateReturn = {
   // Helpers
   ensurePageInRange: (
     pageCount: number,
-    opts?: { resetTo?: 'first' | 'last' }
+    opts?: { resetTo?: 'first' | 'last' },
   ) => void
 }
 
 export function useTableUrlState(
-  params: UseTableUrlStateParams
+  params: UseTableUrlStateParams,
 ): UseTableUrlStateReturn {
   const {
     search,
@@ -80,7 +80,6 @@ export function useTableUrlState(
   const pageSizeKey = paginationCfg?.pageSizeKey ?? ('pageSize' as string)
   const defaultPage = paginationCfg?.defaultPage ?? 1
   const defaultPageSize = paginationCfg?.defaultPageSize ?? 10
-
   const globalFilterKey = globalFilterCfg?.key ?? ('filter' as string)
   const globalFilterEnabled = globalFilterCfg?.enabled ?? true
   const trimGlobal = globalFilterCfg?.trim ?? true
@@ -192,18 +191,18 @@ export function useTableUrlState(
 
   const ensurePageInRange = (
     pageCount: number,
-    opts: { resetTo?: 'first' | 'last' } = { resetTo: 'first' }
+    // opts: { resetTo?: 'first' | 'last' } = { resetTo: 'first' },
   ) => {
     const currentPage = (search as SearchRecord)[pageKey]
     const pageNum = typeof currentPage === 'number' ? currentPage : defaultPage
     if (pageCount > 0 && pageNum > pageCount) {
-      navigate({
-        replace: true,
-        search: (prev) => ({
-          ...(prev as SearchRecord),
-          [pageKey]: opts.resetTo === 'last' ? pageCount : undefined,
-        }),
-      })
+      // navigate({
+      //   replace: true,
+      //   search: (prev) => ({
+      //     ...(prev as SearchRecord),
+      //     [pageKey]: opts.resetTo === 'last' ? pageCount : undefined,
+      //   }),
+      // })
     }
   }
 
