@@ -5,7 +5,7 @@ import { Main } from '@/components/layout/main'
 import { ThemeSwitch } from '@/components/theme-switch'
 import { useSearch } from '@tanstack/react-router'
 import { DataTable } from './components/table'
-import { PrimaryButtons } from './components/primary-buttons'
+import { TasksPrimaryButtons } from './components/primary-buttons'
 
 export function Ledger() {
   // get actual params, not stringified object
@@ -31,7 +31,7 @@ export function Ledger() {
             </p>
           </div>
         </div>
-        <PrimaryButtons />
+        <TasksPrimaryButtons />
 
         <div className="-mx-4 flex-1 overflow-auto px-4 py-1 lg:flex-row lg:space-y-0 lg:space-x-12">
           <DataTable data={data?.data ?? []} />

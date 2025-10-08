@@ -1,78 +1,85 @@
-import { Button } from '@/components/ui/button'
+// src/features/ledger/components/data-table-row-actions.tsx
+
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  // DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu'
-import { DotsHorizontalIcon } from '@radix-ui/react-icons'
-// import { type Row } from '@tanstack/react-table'
-// import { Trash2 } from 'lucide-react'
-// import { ledgerSchema } from '../data/schema'
+  Tooltip,
+  TooltipContent,
+  // TooltipProvider,
+  TooltipTrigger,
+} from '@/components/ui/tooltip'
+import type { Row } from '@tanstack/react-table'
+import { useState } from 'react'
+import { LedgerActionsSheet } from '@/components/sheet/actions-sheet'
+import TooltipComponent from '@/components/tooltip'
+import { LedgerSheet } from './forms/view-ledger'
+import UpdateLedgerForm from './forms/update-ledger-form'
+import UpdateFilesForm from './forms/update-files-form'
+import { DeleteLedger } from '@/components/dialogs/delete-ledger'
 
-// type DataTableRowActionsProps<TData> = {
-//   row: Row<TData>
-// }
-// export function DataTableRowActions<TData>({
-//   row,
-// }: DataTableRowActionsProps<TData>) {
-export function DataTableRowActions() {
-  // const task = ledgerSchema.parse(row.original)
+interface DataTableRowActionsProps<TData extends { id: string | number }> {
+  row: Row<TData>
+}
 
-  // const { setOpen, setCurrentRow } = useTasks()
+export function DataTableRowActions<TData extends { id: string | number }>({
+  row,
+}: DataTableRowActionsProps<TData>) {
+  const [openSheet, setOpenSheet] = useState(false)
+  const [openFile, setOpenFile] = useState(false)
 
   return (
-    <DropdownMenu modal={false}>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          className="data-[state=open]:bg-muted flex h-8 w-8 p-0"
+    <div className="flex gap-1">
+      <LedgerActionsSheet
+        buttonName="asd"
+        title="View Ledger Information"
+        description="Here you can review the details of the selected ledger."
+        buttonType="view"
+      >
+        <LedgerSheet data={row.original} />
+      </LedgerActionsSheet>
+
+      <LedgerActionsSheet
+        title="Edit Ledger"
+        description="Update the details of the selected ledger."
+        buttonType="edit"
+        open={openSheet}
+        setOpen={setOpenSheet}
+      >
+        <UpdateLedgerForm
+          data={
+            row.original as Partial<{
+              supplier_name: string
+              type: string
+              date: Date
+            }>
+          }
+          action="update"
+          setOpen={setOpenSheet}
+        />
+      </LedgerActionsSheet>
+
+      <Tooltip>
+        <TooltipTrigger asChild></TooltipTrigger>
+        <TooltipContent side="bottom">
+          <p>Edit File</p>
+        </TooltipContent>
+      </Tooltip>
+
+      <TooltipComponent content={'Edit File'}>
+        <LedgerActionsSheet
+          title="Edit Ledger Files"
+          description="Update the details of the selected ledger files."
+          buttonType="file-edit"
+          open={openFile}
+          setOpen={setOpenFile}
         >
-          <DotsHorizontalIcon className="h-4 w-4" />
-          <span className="sr-only">Open menu</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-[160px]">
-        {/* <DropdownMenuItem
-          onClick={() => {
-            setCurrentRow(task)
-            setOpen('update')
-          }}
-        >
-          Edit
-        </DropdownMenuItem> */}
-        <DropdownMenuItem disabled>Make a copy</DropdownMenuItem>
-        <DropdownMenuItem disabled>Favorite</DropdownMenuItem>
-        <DropdownMenuSeparator />
-        <DropdownMenuSub>
-          <DropdownMenuSubTrigger>Labels</DropdownMenuSubTrigger>
-          {/* <DropdownMenuSubContent>
-            <DropdownMenuRadioGroup value={task.label}>
-              {labels.map((label) => (
-                <DropdownMenuRadioItem key={label.value} value={label.value}>
-                  {label.label}
-                </DropdownMenuRadioItem>
-              ))}
-            </DropdownMenuRadioGroup>
-          </DropdownMenuSubContent> */}
-        </DropdownMenuSub>
-        <DropdownMenuSeparator />
-        {/* <DropdownMenuItem
-          onClick={() => {
-            setCurrentRow(task)
-            setOpen('delete')
-          }}
-        >
-          Delete
-          <DropdownMenuShortcut>
-            <Trash2 size={16} />
-          </DropdownMenuShortcut>
-        </DropdownMenuItem> */}
-      </DropdownMenuContent>
-    </DropdownMenu>
+          <UpdateFilesForm
+            data={row.original}
+            action={'update'}
+            setOpen={setOpenFile}
+          />
+        </LedgerActionsSheet>
+      </TooltipComponent>
+
+      <DeleteLedger Id={row.original.id} />
+    </div>
   )
 }

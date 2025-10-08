@@ -11,3 +11,20 @@ export const ledgerSchema = z.object({
 })
 
 export type Ledger = z.infer<typeof ledgerSchema>
+
+export const ledgerFormSchema = z.object({
+  id: z.number().int().optional().nullable(),
+  attachments: z.array(z.instanceof(File)),
+})
+
+export type VendorFormValues = z.infer<typeof ledgerFormSchema>
+
+export const updateledgerFormSchema = z.object({
+  id: z.string().optional(),
+  supplier_name: z.string().min(1, { message: 'Supplier is required' }),
+  type: z.string().min(1, { message: 'Supplier is required' }),
+  document_number: z.string().min(1, { message: 'Supplier is required' }),
+  date: z.date(),
+})
+
+export type LedgerFormValues = z.infer<typeof updateledgerFormSchema>

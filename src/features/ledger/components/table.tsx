@@ -173,31 +173,33 @@ export function DataTable({ data }: DataTableProps) {
   }, [pageCount, ensurePageInRange])
 
   return (
-    <div className='space-y-4 max-sm:has-[div[role="toolbar"]]:mb-16'>
+    <div className="space-y-4 max-sm:has-[div[role='toolbar']]:mb-16">
       <DataTableToolbar
         table={table}
         searchPlaceholder="Search by Supplier Name..."
-        // filters={[
-        //   {
-        //     columnId: 'status',
-        //     title: 'Status',
-        //     options: statuses,
-        //   },
-        //   {
-        //     columnId: 'priority',
-        //     title: 'Priority',
-        //     options: priorities,
-        //   },
-        // ]}
       />
-      <div className="overflow-hidden rounded-md border">
+
+      {/* change: make wrapper `relative overflow-auto` so sticky columns work */}
+      <div className="relative overflow-auto rounded-md border">
         <Table>
           <TableHeader>
             {table.getHeaderGroups().map((headerGroup) => (
               <TableRow key={headerGroup.id}>
                 {headerGroup.headers.map((header) => {
+                  // detect the actions column by id
+                  const isActionsCol = header.column.id === 'actions'
+
                   return (
-                    <TableHead key={header.id} colSpan={header.colSpan}>
+                    <TableHead
+                      key={header.id}
+                      colSpan={header.colSpan}
+                      // apply sticky styles when actions column
+                      className={
+                        isActionsCol
+                          ? 'sticky right-0 z-30  backdrop-blur-xl border-l'
+                          : undefined
+                      }
+                    >
                       {header.isPlaceholder
                         ? null
                         : flexRender(
@@ -216,15 +218,26 @@ export function DataTable({ data }: DataTableProps) {
                 <TableRow
                   key={row.id}
                   data-state={row.getIsSelected() && 'selected'}
+                  className="border-bottom"
                 >
-                  {row.getVisibleCells().map((cell) => (
-                    <TableCell key={cell.id}>
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
-                    </TableCell>
-                  ))}
+                  {row.getVisibleCells().map((cell) => {
+                    const isActionsCell = cell.column.id === 'actions'
+                    return (
+                      <TableCell
+                        key={cell.id}
+                        className={
+                          isActionsCell
+                            ? 'sticky right-0 z-30 after:bg-background/20 after:absolute after:inset-0 after:-z-10 after:backdrop-blur-lg'
+                            : undefined
+                        }
+                      >
+                        {flexRender(
+                          cell.column.columnDef.cell,
+                          cell.getContext(),
+                        )}
+                      </TableCell>
+                    )
+                  })}
                 </TableRow>
               ))
             ) : (
@@ -240,6 +253,7 @@ export function DataTable({ data }: DataTableProps) {
           </TableBody>
         </Table>
       </div>
+
       <DataTablePagination
         table={table}
         url={'/logistics/purchasing/ledger/'}

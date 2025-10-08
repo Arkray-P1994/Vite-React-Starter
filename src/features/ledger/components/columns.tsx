@@ -4,7 +4,10 @@ import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { type ColumnDef } from '@tanstack/react-table'
 import { type Ledger } from '../data/schema'
-import { getStatusColor } from '../utils'
+import { getStatusColor } from '../../utils/utils'
+import { DataTableRowActions } from './data-table-row-actions'
+import React from 'react'
+import TooltipComponent from '@/components/tooltip'
 
 export const Columns: ColumnDef<Ledger>[] = [
   {
@@ -29,6 +32,21 @@ export const Columns: ColumnDef<Ledger>[] = [
         <div className="flex space-x-2">
           <span className="max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]">
             {row.getValue('supplier_name')}
+          </span>
+        </div>
+      )
+    },
+  },
+  {
+    accessorKey: 'document_number',
+    header: ({ column }) => (
+      <DataTableColumnHeader column={column} title="Document Number" />
+    ),
+    cell: ({ row }) => {
+      return (
+        <div className="flex space-x-2">
+          <span className="max-w-32 truncate font-medium sm:max-w-72 md:max-w-[31rem]">
+            {row.getValue('document_number')}
           </span>
         </div>
       )
@@ -77,13 +95,37 @@ export const Columns: ColumnDef<Ledger>[] = [
         origin_file_name: string
         file_loc: string
       }>
+
+      const rowId = row.id // unique row identifier for localStorage key
+      const storageKey = `attachments-expanded-${rowId}`
+
+      // Load initial state from localStorage
+      const [expanded, setExpanded] = React.useState(() => {
+        const stored = localStorage.getItem(storageKey)
+        return stored === 'true'
+      })
+
+      const handleToggle = () => {
+        const newState = !expanded
+        setExpanded(newState)
+        localStorage.setItem(storageKey, String(newState))
+      }
+
+      const visibleAttachments = expanded
+        ? attachments
+        : attachments.slice(0, 1)
+
       return (
-        <ul className="flex flex-col">
-          {attachments?.map((attachment) => {
-            const isPDF = attachment?.origin_file_name.endsWith('pdf')
+        <ul
+          className={`flex ${
+            expanded ? 'flex-col items-start' : 'items-center'
+          } gap-1`}
+        >
+          {visibleAttachments.map((attachment, idx) => {
+            const isPDF = attachment.origin_file_name.endsWith('.pdf')
 
             return (
-              <li>
+              <li key={idx} className="flex items-center gap-1">
                 {!isPDF ? (
                   <Button
                     variant="ghost"
@@ -103,66 +145,35 @@ export const Columns: ColumnDef<Ledger>[] = [
               </li>
             )
           })}
+
+          {attachments.length > 1 && (
+            <>
+              {expanded ? (
+                <span
+                  onClick={handleToggle}
+                  className="cursor-pointer text-sm hover:underline"
+                >
+                  Show less
+                </span>
+              ) : (
+                <TooltipComponent content="Expand Files">
+                  <span
+                    onClick={handleToggle}
+                    className="cursor-pointer text-center font-extrabold flex justify-start hover:underline"
+                  >
+                    ...
+                  </span>
+                </TooltipComponent>
+              )}
+            </>
+          )}
         </ul>
       )
     },
   },
-  // {
-  //   accessorKey: 'status',
-  //   header: ({ column }) => (
-  //     <DataTableColumnHeader column={column} title="Status" />
-  //   ),
-  //   cell: ({ row }) => {
-  //     const status = statuses.find(
-  //       (status) => status.value === row.getValue('status'),
-  //     )
 
-  //     if (!status) {
-  //       return null
-  //     }
-
-  //     return (
-  //       <div className="flex w-[100px] items-center gap-2">
-  //         {status.icon && (
-  //           <status.icon className="text-muted-foreground size-4" />
-  //         )}
-  //         <span>{status.label}</span>
-  //       </div>
-  //     )
-  //   },
-  //   filterFn: (row, id, value) => {
-  //     return value.includes(row.getValue(id))
-  //   },
-  // },
-  // {
-  //   accessorKey: 'priority',
-  //   header: ({ column }) => (
-  //     <DataTableColumnHeader column={column} title="Priority" />
-  //   ),
-  //   cell: ({ row }) => {
-  //     const priority = priorities.find(
-  //       (priority) => priority.value === row.getValue('priority'),
-  //     )
-
-  //     if (!priority) {
-  //       return null
-  //     }
-
-  //     return (
-  //       <div className="flex items-center gap-2">
-  //         {priority.icon && (
-  //           <priority.icon className="text-muted-foreground size-4" />
-  //         )}
-  //         <span>{priority.label}</span>
-  //       </div>
-  //     )
-  //   },
-  //   filterFn: (row, id, value) => {
-  //     return value.includes(row.getValue(id))
-  //   },
-  // },
-  // {
-  //   id: 'actions',
-  //   cell: ({ row }) => <DataTableRowActions row={row} />,
-  // },
+  {
+    id: 'actions',
+    cell: ({ row }) => <DataTableRowActions row={row} />,
+  },
 ]
