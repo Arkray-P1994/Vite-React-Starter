@@ -10,6 +10,7 @@ import reportWebVitals from './reportWebVitals.ts'
 import { ThemeProvider } from './context/theme-provider.tsx'
 import { FontProvider } from './context/font-provider.tsx'
 import { DirectionProvider } from './context/direction-provider.tsx'
+import { Toaster } from './components/ui/sonner.tsx'
 
 // Create a new router instance
 const router = createRouter({
@@ -38,6 +39,7 @@ if (rootElement && !rootElement.innerHTML) {
         <FontProvider>
           <DirectionProvider>
             <RouterProvider router={router} />
+            <Toaster />
           </DirectionProvider>
         </FontProvider>
       </ThemeProvider>
