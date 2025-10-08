@@ -15,7 +15,6 @@ export function useLedger({
   if (page) params.append('page', page)
   if (limit) params.append('limit', limit)
   if (filter) params.append('supplier_name', filter)
-  if (filter) params.append('supplier_name', filter)
   if (sort) params.append('sort', sort)
 
   const url =
