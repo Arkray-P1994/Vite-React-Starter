@@ -174,12 +174,23 @@ function SidebarMenuCollapsedDropdown({
 }
 
 function checkIsActive(href: string, item: NavItem, mainNav = false) {
-  return (
-    href === item.url || // /endpint?search=param
-    href.split('?')[0] === item.url || // endpoint
-    !!item?.items?.filter((i) => i.url === href).length || // if child nav is active
-    (mainNav &&
-      href.split('/')[1] !== '' &&
-      href.split('/')[1] === item?.url?.split('/')[1])
-  )
+  const normalize = (u?: string) => (u ?? '').split('?')[0].split('#')[0] // "/path" only
+
+  const hrefBase = normalize(href)
+  const itemBase = normalize(item?.url)
+
+  // exact path match ignoring query/hash
+  if (hrefBase === itemBase) return true
+
+  // child items: compare their base paths too
+  if (item?.items?.some((i) => normalize(i.url) === hrefBase)) return true
+
+  // mainNav behaviour: compare first path segment (e.g. /a/... matches /a/...)
+  if (mainNav) {
+    const hrefSeg = hrefBase.split('/')[1] || ''
+    const itemSeg = itemBase.split('/')[1] || ''
+    if (hrefSeg !== '' && hrefSeg === itemSeg) return true
+  }
+
+  return false
 }

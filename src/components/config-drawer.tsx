@@ -1,7 +1,7 @@
 import { type SVGProps } from 'react'
 import { Root as Radio, Item } from '@radix-ui/react-radio-group'
 import { CircleCheck, RotateCcw, Settings } from 'lucide-react'
-import { IconDir } from '@/assets/custom/icon-dir'
+// import { IconDir } from '@/assets/custom/icon-dir'
 import { IconLayoutCompact } from '@/assets/custom/icon-layout-compact'
 import { IconLayoutDefault } from '@/assets/custom/icon-layout-default'
 import { IconLayoutFull } from '@/assets/custom/icon-layout-full'
@@ -64,7 +64,7 @@ export function ConfigDrawer() {
           <ThemeConfig />
           <SidebarConfig />
           <LayoutConfig />
-          <DirConfig />
+          {/* <DirConfig /> */}
         </div>
         <SheetFooter className="gap-2">
           <Button
@@ -311,44 +311,44 @@ function LayoutConfig() {
   )
 }
 
-function DirConfig() {
-  const { defaultDir, dir, setDir } = useDirection()
-  return (
-    <div>
-      <SectionTitle
-        title="Direction"
-        showReset={defaultDir !== dir}
-        onReset={() => setDir(defaultDir)}
-      />
-      <Radio
-        value={dir}
-        onValueChange={setDir}
-        className="grid w-full max-w-md grid-cols-3 gap-4"
-        aria-label="Select site direction"
-        aria-describedby="direction-description"
-      >
-        {[
-          {
-            value: 'ltr',
-            label: 'Left to Right',
-            icon: (props: SVGProps<SVGSVGElement>) => (
-              <IconDir dir="ltr" {...props} />
-            ),
-          },
-          {
-            value: 'rtl',
-            label: 'Right to Left',
-            icon: (props: SVGProps<SVGSVGElement>) => (
-              <IconDir dir="rtl" {...props} />
-            ),
-          },
-        ].map((item) => (
-          <RadioGroupItem key={item.value} item={item} />
-        ))}
-      </Radio>
-      <div id="direction-description" className="sr-only">
-        Choose between left-to-right or right-to-left site direction
-      </div>
-    </div>
-  )
-}
+// function DirConfig() {
+//   const { defaultDir, dir, setDir } = useDirection()
+//   return (
+//     <div>
+//       <SectionTitle
+//         title="Direction"
+//         showReset={defaultDir !== dir}
+//         onReset={() => setDir(defaultDir)}
+//       />
+//       <Radio
+//         value={dir}
+//         onValueChange={setDir}
+//         className="grid w-full max-w-md grid-cols-3 gap-4"
+//         aria-label="Select site direction"
+//         aria-describedby="direction-description"
+//       >
+//         {[
+//           {
+//             value: 'ltr',
+//             label: 'Left to Right',
+//             icon: (props: SVGProps<SVGSVGElement>) => (
+//               <IconDir dir="ltr" {...props} />
+//             ),
+//           },
+//           {
+//             value: 'rtl',
+//             label: 'Right to Left',
+//             icon: (props: SVGProps<SVGSVGElement>) => (
+//               <IconDir dir="rtl" {...props} />
+//             ),
+//           },
+//         ].map((item) => (
+//           <RadioGroupItem key={item.value} item={item} />
+//         ))}
+//       </Radio>
+//       <div id="direction-description" className="sr-only">
+//         Choose between left-to-right or right-to-left site direction
+//       </div>
+//     </div>
+//   )
+// }
