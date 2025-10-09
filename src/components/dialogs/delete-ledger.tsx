@@ -17,7 +17,7 @@ import {
   TooltipTrigger,
 } from '@/components/ui/tooltip'
 import { Trash2 } from 'lucide-react'
-import { useDeleteLedger } from '@/features/ledger/actions/delete'
+import { useDeleteLedger } from '@/features/purchasing/ledger/actions/delete'
 
 export function DeleteLedger({ Id }: { Id: String | Number }) {
   const [dialogOpen, setDialogOpen] = React.useState(false)

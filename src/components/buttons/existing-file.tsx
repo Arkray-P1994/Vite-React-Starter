@@ -1,7 +1,7 @@
 import { FileText } from 'lucide-react'
 import { showErrorToast } from '../toast/error-toast'
 import { Button } from '../ui/button'
-import { useDeleteFile } from '@/features/ledger/actions/delete-file'
+import { useDeleteFile } from '@/features/purchasing/ledger/actions/delete-file'
 import { canPreview } from '@/features/utils/utils'
 import { PdfDialogViewer } from '../pdf'
 import { DeleteFileDialog } from '../dialogs/delete-dialog-file'
