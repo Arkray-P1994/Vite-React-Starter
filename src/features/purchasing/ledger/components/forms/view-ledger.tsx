@@ -4,7 +4,7 @@ import { Badge } from '@/components/ui/badge'
 import { CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import moment from 'moment'
-import { getStatusColor } from '../../../utils/utils'
+import { getStatusColor } from '../../../../utils/utils'
 import LedgerExistingFile from '@/components/buttons/existing-file'
 
 export function LedgerSheet({ data }: any) {
