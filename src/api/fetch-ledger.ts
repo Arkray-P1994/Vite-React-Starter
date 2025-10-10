@@ -19,8 +19,8 @@ export function useLedger({
 
   const url =
     params.toString().length > 0
-      ? `${baseUrl}/ledger-api/public/?${params.toString()}`
-      : `${baseUrl}/ledger-api/public/`
+      ? `${baseUrl}/purchasing-api/public/ledger?${params.toString()}`
+      : `${baseUrl}/purchasing-api/public/ledger`
 
   const { data, error, isLoading } = useSWR(url, fetcher, {
     keepPreviousData: true,
