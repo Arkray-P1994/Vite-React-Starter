@@ -22,12 +22,12 @@ const deleteLedger = async (
 export function useDeleteFile() {
   const { qs } = useLedgerQuery()
   return useSWRMutation(
-    `${baseUrl}/ledger-api/public/attachment/delete`,
+    `${baseUrl}/purchasing-api/public/ledger/attachment/delete`,
     deleteLedger,
     {
       onSuccess: () => {
         showSuccessToast(`File deleted successfully`)
-        mutate(`${baseUrl}/ledger-api/public/?${qs}`)
+        mutate(`${baseUrl}/purchasing-api/public/ledger?${qs}`)
       },
       onError: () => {
         showErrorToast('Failed to delete file')

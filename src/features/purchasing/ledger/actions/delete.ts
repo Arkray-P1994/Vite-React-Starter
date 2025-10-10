@@ -14,12 +14,12 @@ const deleteLedger = async (url: string) => {
 export function useDeleteLedger({ id }: { id: Number | String }) {
   const { qs } = useLedgerQuery()
   return useSWRMutation(
-    `${baseUrl}/ledger-api/public/delete?id=${id} `,
+    `${baseUrl}/purchasing-api/public/ledger/delete?id=${id} `,
     deleteLedger,
     {
       onSuccess: () => {
         showSuccessToast(`Ledger deleted successfully`)
-        mutate(`${baseUrl}/ledger-api/public/?${qs}`)
+        mutate(`${baseUrl}/purchasing-api/public/ledger?${qs}`)
       },
       onError: () => {
         showErrorToast('Failed to delete ledger')

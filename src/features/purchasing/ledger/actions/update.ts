@@ -16,13 +16,13 @@ export function useUpdateLedger(params?: { id?: string }) {
   const id = params?.id
   const { qs } = useLedgerQuery()
 
-  const key = id ? `${baseUrl}/ledger-api/public/update` : null
+  const key = id ? `${baseUrl}/purchasing-api/public/ledger/update` : null
 
   return useSWRMutation(key, updateLedger, {
     onSuccess: () => {
       showSuccessToast('Ledger updated successfully!')
       // mutate the listing with current query params
-      mutate(`${baseUrl}/ledger-api/public/?${qs}`)
+      mutate(`${baseUrl}/purchasing-api/public/ledger?${qs}`)
     },
     onError: () => {
       showErrorToast('Failed to update Ledger')

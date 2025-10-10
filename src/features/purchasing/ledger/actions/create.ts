@@ -9,7 +9,7 @@ import { mutate } from 'swr'
 import useSWRMutation from 'swr/mutation'
 
 // --- API CONFIG ---
-export const API_URL = `${baseUrl}/ledger-api/public/store` as const
+export const API_URL = `${baseUrl}/purchasing-api/public/ledger/store` as const
 
 // Generic request wrapper that handles FormData and JSON
 async function request(url: string, payload?: FormData | object) {

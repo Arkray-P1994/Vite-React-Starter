@@ -9,7 +9,7 @@ import { baseUrl } from '@/lib/base-url'
 import { useLedgerQuery } from '@/hooks/use-ledger-query'
 
 export const FILE_UPLOAD_URL =
-  `${baseUrl}/ledger-api/public/attachment/store` as const
+  `${baseUrl}/purchasing-api/public/ledger/attachment/store` as const
 
 function extractErrorMessage(data: any): string | undefined {
   // Common fields
@@ -93,7 +93,7 @@ export function useUploadLedgerFiles(id: string | number) {
         showSuccessToast(`${msg}${extra}`)
 
         // Revalidate relevant endpoints
-        mutate(`${baseUrl}/ledger-api/public/?${qs}`)
+        mutate(`${baseUrl}/purchasing-api/public/ledger?${qs}`)
       },
       onError: () => {
         showErrorToast('Failed to upload files')
