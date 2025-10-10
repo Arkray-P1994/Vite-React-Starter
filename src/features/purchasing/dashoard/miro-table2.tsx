@@ -7,10 +7,13 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+type Vendor = {
+  remarks: string
+  within1week: number
+  morethan1week: number
+}
 
-const vendorData = [{ remarks: 'N/A', within1week: 0, morethan1week: 130 }]
-
-export default function MiroTable2() {
+export default function MiroTable2({ data }: { data: Vendor[] }) {
   return (
     <Card className="shadow-lg gap-0 min-h-full">
       <CardHeader className=" border-b ">
@@ -21,7 +24,7 @@ export default function MiroTable2() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/50">
-                <TableHead className="w-[250px]">Remarks</TableHead>
+                <TableHead className="w-[250px] text-center">Remarks</TableHead>
                 <TableHead className="border-l bg-blue-50 text-center font-semibold dark:bg-blue-950/30">
                   <div className="flex items-center justify-center gap-2">
                     <span className="h-2 w-2 rounded-full bg-blue-500" />
@@ -37,9 +40,9 @@ export default function MiroTable2() {
               </TableRow>
             </TableHeader>
             <TableBody>
-              {vendorData.map((vendor, index) => (
+              {data.map((vendor: Vendor, index: number) => (
                 <TableRow key={index}>
-                  <TableCell className="font-medium">
+                  <TableCell className="font-medium text-center">
                     {vendor.remarks}
                   </TableCell>
                   <TableCell className="font-medium text-center">

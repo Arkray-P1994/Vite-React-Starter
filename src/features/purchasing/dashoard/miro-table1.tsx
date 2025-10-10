@@ -9,75 +9,20 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table'
+type Vendor = {
+  vendor_name: string
 
-const vendorData = [
-  {
-    vendor_name: 'ARKRAY Factory Inc.',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -442.16, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'ARKRAY Factory Pinghu Inc',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -73.67, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'ARKRAY Industry West, Inc.',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -250698.86, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'CSKT LIMITED',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: 780.45, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'HYS Metal Plastic and Electronics',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -19334.75, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'IIDA ELECTRONICS (S) PTE. LTD.',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -521.48, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'KANEPACKAGE PHIL., INC.',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -21.91, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'OKABE NIKOH CORPORATION',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -2439.38, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'PARTS SEIKO PHILIPPINES, INC.',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: -2259, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'SHINSEI PRINTING PHILS. INC.',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: 0, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'ＡＦＣ（機器）品目無し',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: 800, JPY: 0, PHP: 0 },
-  },
-  {
-    vendor_name: 'Arkray Factory Konan Reagent',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: 0, JPY: 965280, PHP: 0 },
-  },
-  {
-    vendor_name: 'MICRO PRECISION CALIBRATION INC',
-    within1week: { USD: 0, JPY: 0, PHP: 0 },
-    morethan1week: { USD: 0, JPY: 0, PHP: 10800 },
-  },
-]
-
+  within1week: {
+    USD: number
+    JPY: number
+    PHP: number
+  }
+  morethan1week: {
+    USD: number
+    JPY: number
+    PHP: number
+  }
+}
 function formatCurrency(amount: number, currency: string): string {
   const formatted = new Intl.NumberFormat('en-US', {
     style: 'currency',
@@ -96,7 +41,7 @@ function getCurrencyColor(amount: number): string {
   return 'text-muted-foreground'
 }
 
-export default function VendorPaymentPage() {
+export default function MirotTable1({ data }: { data: Vendor[] }) {
   return (
     <Card className="shadow-lg gap-0">
       <CardHeader className=" border-b ">
@@ -107,7 +52,7 @@ export default function VendorPaymentPage() {
           <Table>
             <TableHeader>
               <TableRow className="bg-muted/50">
-                <TableHead className="w-[200px] font-semibold md:w-[250px]">
+                <TableHead className="w-[200px] font-semibold md:w-[250px] pl-4 ">
                   Vendor Name
                 </TableHead>
                 <TableHead
@@ -146,18 +91,18 @@ export default function VendorPaymentPage() {
                 <TableHead className="bg-amber-50/50 text-right font-medium dark:bg-amber-950/20">
                   JPY
                 </TableHead>
-                <TableHead className="bg-amber-50/50 text-right font-medium dark:bg-amber-950/20">
+                <TableHead className="bg-amber-50/50 text-right font-medium dark:bg-amber-950/20 pr-4">
                   PHP
                 </TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
-              {vendorData.map((vendor, index) => (
+              {data?.map((vendor: Vendor, index: number) => (
                 <TableRow
                   key={index}
                   className="hover:bg-muted/50 transition-colors"
                 >
-                  <TableCell className="font-medium">
+                  <TableCell className="font-medium pl-4">
                     {vendor.vendor_name}
                   </TableCell>
                   <TableCell
@@ -186,7 +131,7 @@ export default function VendorPaymentPage() {
                     {formatCurrency(vendor.morethan1week.JPY, 'JPY')}
                   </TableCell>
                   <TableCell
-                    className={`text-right tabular-nums ${getCurrencyColor(vendor.morethan1week.PHP)}`}
+                    className={`text-right tabular-nums pr-4 ${getCurrencyColor(vendor.morethan1week.PHP)}`}
                   >
                     {formatCurrency(vendor.morethan1week.PHP, 'PHP')}
                   </TableCell>

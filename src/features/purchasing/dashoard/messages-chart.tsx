@@ -27,75 +27,6 @@ import {
 
 export const description = 'A multiple line chart'
 
-const chartData = [
-  {
-    date: '2025-09-23',
-    count_u1: 2078,
-    count_u2: 763,
-    count_u3: 395,
-  },
-  {
-    date: '2025-09-24',
-    count_u1: 2044,
-    count_u2: 753,
-    count_u3: 392,
-  },
-  {
-    date: '2025-09-25',
-    count_u1: 1965,
-    count_u2: 750,
-    count_u3: 392,
-  },
-  {
-    date: '2025-09-26',
-    count_u1: 2024,
-    count_u2: 737,
-    count_u3: 458,
-  },
-  {
-    date: '2025-09-30',
-    count_u1: 2029,
-    count_u2: 1018,
-    count_u3: 402,
-  },
-  {
-    date: '2025-10-01',
-    count_u1: 2087,
-    count_u2: 966,
-    count_u3: 402,
-  },
-  {
-    date: '2025-10-02',
-    count_u1: 1554,
-    count_u2: 832,
-    count_u3: 1692,
-  },
-  {
-    date: '2025-10-03',
-    count_u1: 1496,
-    count_u2: 813,
-    count_u3: 1678,
-  },
-  {
-    date: '2025-10-04',
-    count_u1: 1576,
-    count_u2: 748,
-    count_u3: 1458,
-  },
-  {
-    date: '2025-10-06',
-    count_u1: 1580,
-    count_u2: 748,
-    count_u3: 1457,
-  },
-  {
-    date: '2025-10-07',
-    count_u1: 1588,
-    count_u2: 737,
-    count_u3: 1418,
-  },
-]
-
 const chartConfig = {
   visitors: {
     label: 'Messages',
@@ -114,7 +45,14 @@ const chartConfig = {
   },
 } satisfies ChartConfig
 
-export function ChartAreaInteractive() {
+type Message = {
+  date: string | Date
+  count_u1: number
+  count_u2: number
+  count_u3: number
+}
+
+export function ChartAreaInteractive({ chartData }: { chartData: Message[] }) {
   return (
     <Card className="pt-0 gap-1">
       <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
@@ -154,8 +92,8 @@ export function ChartAreaInteractive() {
                   day: 'numeric',
                 })
               }}
-            />{' '}
-            <YAxis tickLine={false} axisLine={false} tickMargin={10} />{' '}
+            />
+            <YAxis tickLine={false} axisLine={false} tickMargin={10} />
             <ChartTooltip
               content={<ChartTooltipContent />}
               cursor={false}
@@ -207,18 +145,6 @@ export function ChartAreaInteractive() {
           </LineChart>
         </ChartContainer>
       </CardContent>
-      {/* <CardFooter>
-        <div className="flex w-full items-start gap-2 text-sm">
-          <div className="grid gap-2">
-            <div className="flex items-center gap-2 leading-none font-medium">
-              Trending up by 5.2% this date <TrendingUp className="h-4 w-4" />
-            </div>
-            <div className="text-muted-foreground flex items-center gap-2 leading-none">
-              Showing total visitors for the last 6 months
-            </div>
-          </div>
-        </div>
-      </CardFooter> */}
     </Card>
   )
 }
