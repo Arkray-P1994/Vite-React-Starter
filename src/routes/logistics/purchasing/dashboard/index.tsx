@@ -79,27 +79,29 @@ function RouteComponent() {
 }
 const topNav = [
   {
-    title: 'Overview',
-    href: 'dashboard/overview',
+    title: 'Dashboard',
+    href: '/logistics/purchasing/dashboard',
     isActive: true,
     disabled: false,
   },
   {
-    title: 'Customers',
-    href: 'dashboard/customers',
+    title: 'Purchasing',
+    href: '/logistics/purchasing/purchasing-page',
     isActive: false,
-    disabled: true,
   },
   {
-    title: 'Products',
-    href: 'dashboard/products',
+    title: 'Miro',
+    href: '/logistics/purchasing/miro',
     isActive: false,
-    disabled: true,
   },
   {
-    title: 'Settings',
-    href: 'dashboard/settings',
+    title: 'Vendor',
+    href: '/logistics/purchasing/vendor',
     isActive: false,
-    disabled: true,
+  },
+  {
+    title: 'Ledger',
+    href: '/logistics/purchasing/ledger',
+    isActive: false,
   },
 ]
